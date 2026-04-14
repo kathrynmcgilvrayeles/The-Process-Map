@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Map: Customer Journey</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Configure Tailwind with Brand Colours -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1f2a52',
+                        teal: '#00bec7',
+                        lightCyan: '#d2f0f0',
+                        greyBlue: '#8fa1a6',
+                        mediumCyan: '#aed9d9'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .step-content { display: none; }
+        .step-content.active { display: block; }
+        
+        /* Custom scrollbar for smaller iframes */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #8fa1a6; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1f2a52; }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-navy font-sans min-h-screen p-2 md:p-4">
+
+    <div class="max-w-5xl mx-auto space-y-4">
+        
+        <!-- Header -->
+        <header class="bg-navy text-white rounded-xl p-4 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative overflow-hidden">
+            <!-- Background Decoration -->
+            <div class="absolute -right-5 -top-10 opacity-10">
+                <i data-lucide="coffee" class="w-48 h-48"></i>
+            </div>
+            
+            <div class="relative z-10">
+                <div class="flex items-center gap-2 mb-1 text-teal">
+                    <i data-lucide="map" class="w-4 h-4"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">Interactive Process Map</span>
+                </div>
+                <h1 class="text-xl font-bold mb-1">The Brew & Balance Service Journey</h1>
+                <p class="text-lightCyan max-w-2xl text-xs leading-relaxed opacity-90">
+                    A step-by-step guide to delivering our 'Community First' service standard. Click through each stage of the customer journey to view standard procedures, key scripts, and troubleshooting strategies.
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Navigation Tabs -->
+        <nav class="flex gap-4 border-b border-mediumCyan px-2">
+            <button id="main-tab-btn-process" onclick="switchMainTab('process')" class="pb-2 border-b-[3px] border-teal text-navy font-bold text-sm transition-colors">Process Guide</button>
+            <button id="main-tab-btn-scenarios" onclick="switchMainTab('scenarios')" class="pb-2 border-b-[3px] border-transparent text-greyBlue hover:text-navy font-semibold text-sm transition-colors">Team Discussion</button>
+        </nav>
+
+        <!-- TAB 1: PROCESS MAP (Existing Content) -->
+        <div id="main-tab-process" class="space-y-4">
+            <!-- Process Navigation Bar -->
+            <div class="bg-white rounded-xl shadow-sm border border-mediumCyan p-4 overflow-x-auto">
+                <div class="flex items-center justify-between min-w-[600px] relative">
+                    
+                    <!-- Connecting Line -->
+                    <div class="absolute top-1/2 left-0 w-full h-1 bg-lightCyan -z-10 -translate-y-1/2 rounded-full"></div>
+                    <div id="progress-line" class="absolute top-1/2 left-0 h-1 bg-teal -z-10 -translate-y-1/2 rounded-full transition-all duration-500" style="width: 0%;"></div>
+
+                    <!-- Step 1 -->
+                    <button onclick="selectStep(1)" class="step-btn relative flex flex-col items-center group focus:outline-none w-1/4" data-step="1">
+                        <div id="icon-bg-1" class="w-10 h-10 rounded-full bg-teal text-white border-4 border-white flex items-center justify-center shadow-md transition-all duration-300">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </div>
+                        <span id="label-1" class="mt-2 text-xs font-bold text-navy transition-colors">1. The Greeting</span>
+                    </button>
+
+                    <!-- Step 2 -->
+                    <button onclick="selectStep(2)" class="step-btn relative flex flex-col items-center group focus:outline-none w-1/4" data-step="2">
+                        <div id="icon-bg-2" class="w-10 h-10 rounded-full bg-lightCyan text-greyBlue border-4 border-white flex items-center justify-center shadow-sm transition-all duration-300 group-hover:bg-mediumCyan group-hover:text-navy">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                        <span id="label-2" class="mt-2 text-xs font-semibold text-greyBlue transition-colors group-hover:text-navy">2. The Queue</span>
+                    </button>
+
+                    <!-- Step 3 -->
+                    <button onclick="selectStep(3)" class="step-btn relative flex flex-col items-center group focus:outline-none w-1/4" data-step="3">
+                        <div id="icon-bg-3" class="w-10 h-10 rounded-full bg-lightCyan text-greyBlue border-4 border-white flex items-center justify-center shadow-sm transition-all duration-300 group-hover:bg-mediumCyan group-hover:text-navy">
+                            <i data-lucide="coffee" class="w-4 h-4"></i>
+                        </div>
+                        <span id="label-3" class="mt-2 text-xs font-semibold text-greyBlue transition-colors group-hover:text-navy">3. The Craft</span>
+                    </button>
+
+                    <!-- Step 4 -->
+                    <button onclick="selectStep(4)" class="step-btn relative flex flex-col items-center group focus:outline-none w-1/4" data-step="4">
+                        <div id="icon-bg-4" class="w-10 h-10 rounded-full bg-lightCyan text-greyBlue border-4 border-white flex items-center justify-center shadow-sm transition-all duration-300 group-hover:bg-mediumCyan group-hover:text-navy">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        </div>
+                        <span id="label-4" class="mt-2 text-xs font-semibold text-greyBlue transition-colors group-hover:text-navy">4. The Handover</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Content Area -->
+            <main class="bg-white rounded-xl shadow-sm border border-mediumCyan min-h-[350px] overflow-hidden flex flex-col">
+                
+                <!-- STEP 1 CONTENT -->
+                <div id="content-1" class="step-content active fade-in flex-grow">
+                    <div class="flex flex-col md:flex-row h-full">
+                        <!-- Standard Operating Procedure -->
+                        <div class="md:w-3/5 p-5 border-b md:border-b-0 md:border-r border-lightCyan">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-teal/20 text-navy text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Point of Sale</span>
+                            </div>
+                            <h2 class="text-xl font-bold mb-3">1. The Greeting & Order</h2>
+                            <p class="text-xs text-greyBlue mb-4">This is the first impression. Your goal is to move the customer from being a 'transaction' to feeling like a valued part of our community.</p>
+                            
+                            <h3 class="text-sm font-bold border-b border-lightCyan pb-1 mb-2">Standard Procedure</h3>
+                            <ul class="space-y-2 text-xs text-navy">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Make eye contact and smile before they speak.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Always ask for a first name for the order.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Repeat the order back to confirm accuracy (especially alternative milks).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Point out the collection area.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Scripts and Exceptions -->
+                        <div class="md:w-2/5 p-5 bg-slate-50 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xs font-bold text-greyBlue uppercase tracking-wider mb-2">What to Say</h3>
+                                <div class="bg-lightCyan/40 p-3 rounded-lg border-l-4 border-teal text-navy text-xs italic mb-4">
+                                    "Hi there! How's your morning going? ... Great. What can we get started for you today, and what was your name?"
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-xs font-bold text-greyBlue uppercase tracking-wider mb-2">Troubleshoot: Friction Point</h3>
+                                <button onclick="toggleAccordion('acc-1')" class="w-full flex items-center justify-between bg-white border border-mediumCyan p-2 rounded-lg hover:border-teal transition-colors">
+                                    <span class="text-xs font-semibold text-navy">Customer is on their phone</span>
+                                    <i data-lucide="chevron-down" id="acc-icon-1" class="w-4 h-4 text-teal transition-transform"></i>
+                                </button>
+                                <div id="acc-1" class="hidden text-[10px] text-greyBlue p-2 bg-white border-x border-b border-mediumCyan rounded-b-lg -mt-1 pt-3">
+                                    Do not interrupt them loudly. Wait for eye contact, give a warm nod, and use hand gestures if necessary. Process the order quietly and efficiently to respect their call.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2 CONTENT -->
+                <div id="content-2" class="step-content fade-in flex-grow">
+                     <div class="flex flex-col md:flex-row h-full">
+                        <div class="md:w-3/5 p-5 border-b md:border-b-0 md:border-r border-lightCyan">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-mediumCyan/40 text-navy text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Floor Management</span>
+                            </div>
+                            <h2 class="text-xl font-bold mb-3">2. The Queue & Waiting Area</h2>
+                            <p class="text-xs text-greyBlue mb-4">Waiting time feels shorter when customers feel acknowledged. Managing the floor is just as important as making the coffee.</p>
+                            
+                            <h3 class="text-sm font-bold border-b border-lightCyan pb-1 mb-2">Standard Procedure</h3>
+                            <ul class="space-y-2 text-xs text-navy">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Acknowledge waiting customers visually if the wait exceeds 5 minutes.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Ensure the condiment station (sugar, lids, napkins) is fully stocked and clean.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Communicate with the barista if ticket times are getting too long.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="md:w-2/5 p-5 bg-slate-50 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xs font-bold text-greyBlue uppercase tracking-wider mb-2">What to Say</h3>
+                                <div class="bg-lightCyan/40 p-3 rounded-lg border-l-4 border-teal text-navy text-xs italic mb-4">
+                                    "Thanks for your patience everyone, we've got a lot of dockets but the team is working through them quickly for you!"
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-xs font-bold text-greyBlue uppercase tracking-wider mb-2">Troubleshoot: Friction Point</h3>
+                                <button onclick="toggleAccordion('acc-2')" class="w-full flex items-center justify-between bg-white border border-mediumCyan p-2 rounded-lg hover:border-teal transition-colors">
+                                    <span class="text-xs font-semibold text-navy">Customer asks "Where is my coffee?"</span>
+                                    <i data-lucide="chevron-down" id="acc-icon-2" class="w-4 h-4 text-teal transition-transform"></i>
+                                </button>
+                                <div id="acc-2" class="hidden text-[10px] text-greyBlue p-2 bg-white border-x border-b border-mediumCyan rounded-b-lg -mt-1 pt-3">
+                                    Never say "I don't know." Say: "Let me check on that for you right now, what was the name on the order?" Check the docket rail and provide an honest timeframe.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3 CONTENT -->
+                <div id="content-3" class="step-content fade-in flex-grow">
+                     <div class="flex flex-col md:flex-row h-full">
+                        <div class="md:w-3/5 p-5 border-b md:border-b-0 md:border-r border-lightCyan">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-navy/10 text-navy text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Espresso Machine</span>
+                            </div>
+                            <h2 class="text-xl font-bold mb-3">3. The Craft</h2>
+                            <p class="text-xs text-greyBlue mb-4">This is where quality meets speed. The 'Brew & Balance' standard means we never sacrifice the quality of the extraction or milk texturing for speed.</p>
+                            
+                            <h3 class="text-sm font-bold border-b border-lightCyan pb-1 mb-2">Standard Procedure</h3>
+                            <ul class="space-y-2 text-xs text-navy">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Read the docket carefully, prioritising dietary requirements (e.g., distinct jugs for soy/almond).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Purge the steam wand before and after every use.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Wipe down the drip tray and bench constantly; work clean.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="md:w-2/5 p-5 bg-slate-50 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xs font-bold text-greyBlue uppercase tracking-wider mb-2">Internal Communication</h3>
+                                <div class="bg-lightCyan/40 p-3 rounded-lg border-l-4 border-navy text-navy text-xs italic mb-4">
+                                    "Order up! I need a fresh batch of almond milk out of the fridge, please."
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-xs font-bold text-greyBlue uppercase tracking-wider mb-2">Troubleshoot: Friction Point</h3>
+                                <button onclick="toggleAccordion('acc-3')" class="w-full flex items-center justify-between bg-white border border-mediumCyan p-2 rounded-lg hover:border-teal transition-colors">
+                                    <span class="text-xs font-semibold text-navy">Milk burns / Shot pulls too fast</span>
+                                    <i data-lucide="chevron-down" id="acc-icon-3" class="w-4 h-4 text-teal transition-transform"></i>
+                                </button>
+                                <div id="acc-3" class="hidden text-[10px] text-greyBlue p-2 bg-white border-x border-b border-mediumCyan rounded-b-lg -mt-1 pt-3">
+                                    Dump it and remake it. Never serve a sub-standard product. A customer will forgive a 2-minute delay; they will not return if the coffee is burnt or bitter.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4 CONTENT -->
+                <div id="content-4" class="step-content fade-in flex-grow">
+                     <div class="flex flex-col md:flex-row h-full">
+                        <div class="md:w-3/5 p-5 border-b md:border-b-0 md:border-r border-lightCyan">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-teal text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">The Pass</span>
+                            </div>
+                            <h2 class="text-xl font-bold mb-3">4. The Handover</h2>
+                            <p class="text-xs text-greyBlue mb-4">The final touchpoint. How you hand over the cup dictates the customer's lasting impression as they walk out the door.</p>
+                            
+                            <h3 class="text-sm font-bold border-b border-lightCyan pb-1 mb-2">Standard Procedure</h3>
+                            <ul class="space-y-2 text-xs text-navy">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Ensure the lid is secure and the cup is clean (no spills down the side).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Call out the order clearly by the customer's name AND the drink type.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal mt-0.5 flex-shrink-0"></i>
+                                    <span>Make eye contact as they take the cup and offer a farewell.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="md:w-2/5 p-5 bg-slate-50 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xs font-bold text-greyBlue uppercase tracking-wider mb-2">What to Say</h3>
+                                <div class="bg-lightCyan/40 p-3 rounded-lg border-l-4 border-teal text-navy text-xs italic mb-4">
+                                    "I've got a large oat latte for Sarah! ... Here you go Sarah, have a fantastic afternoon."
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-xs font-bold text-greyBlue uppercase tracking-wider mb-2">Troubleshoot: Friction Point</h3>
+                                <button onclick="toggleAccordion('acc-4')" class="w-full flex items-center justify-between bg-white border border-mediumCyan p-2 rounded-lg hover:border-teal transition-colors">
+                                    <span class="text-xs font-semibold text-navy">Customer says "This is wrong"</span>
+                                    <i data-lucide="chevron-down" id="acc-icon-4" class="w-4 h-4 text-teal transition-transform"></i>
+                                </button>
+                                <div id="acc-4" class="hidden text-[10px] text-greyBlue p-2 bg-white border-x border-b border-mediumCyan rounded-b-lg -mt-1 pt-3">
+                                    Do not argue about who made the mistake. Apologise immediately. Say: "I am so sorry about that, let me remake that for you right away." Prioritise the remake over the current queue.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- TAB 2: TEAM DISCUSSION SCENARIOS -->
+        <div id="main-tab-scenarios" class="hidden space-y-4 animate-[fadeIn_0.3s_ease-in-out]">
+            <div class="bg-white rounded-xl shadow-sm border border-mediumCyan p-5">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-lightCyan text-navy text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Group Scenario</span>
+                </div>
+                <h2 class="text-xl font-bold mb-2 text-navy">The Last-Minute Switch</h2>
+                <p class="text-xs text-greyBlue mb-5">Read the situation below with your team. Select the approach you would take to reveal the guided discussion questions. Both approaches are valid forms of customer service, but they have different impacts.</p>
+
+                <div class="p-4 bg-slate-50 border-l-4 border-navy rounded-r-lg mb-6 shadow-sm">
+                    <p class="text-sm text-navy italic">"You have just finished pouring a beautiful flat white into a ceramic cup for a regular customer, Sarah. As you hand it to her, she checks her watch, looks panicked, and says, 'Oh no, I'm running so late for my train! Could I actually get this as a takeaway instead?'"</p>
+                </div>
+
+                <h3 class="text-sm font-bold text-navy mb-3">How do you respond?</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <!-- Option A -->
+                    <button onclick="selectScenarioOption('A')" id="btn-option-A" class="text-left p-4 rounded-xl border-2 border-lightCyan hover:border-teal transition-all group bg-white">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-6 h-6 rounded-full bg-lightCyan text-navy flex items-center justify-center font-bold text-xs group-hover:bg-teal group-hover:text-white transition-colors">A</div>
+                            <span class="font-bold text-sm text-navy">The Quick Transfer</span>
+                        </div>
+                        <p class="text-xs text-greyBlue group-hover:text-navy transition-colors">Smile and say, "No problem!" Quickly grab a paper cup, carefully pour the coffee from the ceramic cup into it, pop a lid on, and hand it over so she can catch her train.</p>
+                    </button>
+
+                    <!-- Option B -->
+                    <button onclick="selectScenarioOption('B')" id="btn-option-B" class="text-left p-4 rounded-xl border-2 border-lightCyan hover:border-teal transition-all group bg-white">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-6 h-6 rounded-full bg-lightCyan text-navy flex items-center justify-center font-bold text-xs group-hover:bg-teal group-hover:text-white transition-colors">B</div>
+                            <span class="font-bold text-sm text-navy">The Fresh Remake</span>
+                        </div>
+                        <p class="text-xs text-greyBlue group-hover:text-navy transition-colors">Smile and say, "Not a problem, let me make that fresh for you so it stays hot." You quickly remake the shot and milk from scratch in a takeaway cup.</p>
+                    </button>
+                </div>
+
+                <!-- Discussion Reveal Area -->
+                <div id="discussion-area" class="hidden border-t border-lightCyan pt-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="users" class="w-5 h-5 text-teal"></i>
+                        <h3 class="text-base font-bold text-navy">Team Discussion Points</h3>
+                    </div>
+                    <p class="text-xs text-greyBlue mb-4">You selected <strong id="selected-choice" class="text-navy">Option A</strong>. Discuss the following questions as a group to explore the reasoning behind your choice:</p>
+                    
+                    <!-- Questions for Option A -->
+                    <ul id="questions-A" class="space-y-3 hidden">
+                        <li class="bg-lightCyan/30 p-4 rounded-lg border border-lightCyan">
+                            <p class="text-sm text-navy font-medium">1. Transferring milk disrupts the microfoam texture. Is the resulting product still a "Brew & Balance" standard flat white?</p>
+                        </li>
+                        <li class="bg-lightCyan/30 p-4 rounded-lg border border-lightCyan">
+                            <p class="text-sm text-navy font-medium">2. If the customer complains later that the coffee tasted flat or sloppy, whose responsibility is it?</p>
+                        </li>
+                        <li class="bg-lightCyan/30 p-4 rounded-lg border border-lightCyan">
+                            <p class="text-sm text-navy font-medium">3. What are the safety risks of pouring hot liquids between cups in a hurry at the pass?</p>
+                        </li>
+                    </ul>
+
+                    <!-- Questions for Option B -->
+                    <ul id="questions-B" class="space-y-3 hidden">
+                        <li class="bg-lightCyan/30 p-4 rounded-lg border border-lightCyan">
+                            <p class="text-sm text-navy font-medium">1. Remaking the coffee takes another 2-3 minutes. If the customer misses their train, how does that impact their experience?</p>
+                        </li>
+                        <li class="bg-lightCyan/30 p-4 rounded-lg border border-lightCyan">
+                            <p class="text-sm text-navy font-medium">2. How does stopping to remake this docket affect the queue of customers waiting behind Sarah?</p>
+                        </li>
+                        <li class="bg-lightCyan/30 p-4 rounded-lg border border-lightCyan">
+                            <p class="text-sm text-navy font-medium">3. What is the financial and environmental cost of throwing away a perfectly good ceramic coffee every time this happens?</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Interactive Logic -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        function selectStep(stepNumber) {
+            // 1. Hide all content panels
+            document.querySelectorAll('.step-content').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            
+            // 2. Show the selected panel
+            document.getElementById(`content-${stepNumber}`).classList.add('active');
+
+            // 3. Update the connecting line progress
+            const progressLine = document.getElementById('progress-line');
+            if (progressLine) {
+                const progressPercentages = { 1: '0%', 2: '33%', 3: '66%', 4: '100%' };
+                progressLine.style.width = progressPercentages[stepNumber];
+            }
+
+            // 4. Reset all step navigation visuals
+            for(let i=1; i<=4; i++) {
+                const iconBg = document.getElementById(`icon-bg-${i}`);
+                const label = document.getElementById(`label-${i}`);
+                
+                // Set default inactive state
+                if(iconBg) iconBg.className = "w-10 h-10 rounded-full bg-lightCyan text-greyBlue border-4 border-white flex items-center justify-center shadow-sm transition-all duration-300 group-hover:bg-mediumCyan group-hover:text-navy";
+                if(label) label.className = "mt-2 text-xs font-semibold text-greyBlue transition-colors group-hover:text-navy";
+
+                // If this step is BEFORE the selected step (shows completion)
+                if (i < stepNumber) {
+                    if(iconBg) iconBg.className = "w-10 h-10 rounded-full bg-mediumCyan text-navy border-4 border-white flex items-center justify-center shadow-sm transition-all duration-300";
+                    if(label) label.className = "mt-2 text-xs font-semibold text-navy transition-colors";
+                }
+            }
+
+            // 5. Highlight the active step
+            const activeIconBg = document.getElementById(`icon-bg-${stepNumber}`);
+            const activeLabel = document.getElementById(`label-${stepNumber}`);
+            
+            if(activeIconBg) activeIconBg.className = "w-10 h-10 rounded-full bg-teal text-white border-4 border-white flex items-center justify-center shadow-md transition-all duration-300 scale-110";
+            if(activeLabel) activeLabel.className = "mt-2 text-xs font-bold text-navy transition-colors";
+        }
+
+        // Accordion Logic for Troubleshooting sections
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const iconId = id.replace('acc-', 'acc-icon-');
+            const icon = document.getElementById(iconId);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Main Tab Switching Logic
+        function switchMainTab(tab) {
+            const processTab = document.getElementById('main-tab-process');
+            const scenariosTab = document.getElementById('main-tab-scenarios');
+            const btnProcess = document.getElementById('main-tab-btn-process');
+            const btnScenarios = document.getElementById('main-tab-btn-scenarios');
+
+            if (tab === 'process') {
+                processTab.classList.remove('hidden');
+                scenariosTab.classList.add('hidden');
+                
+                btnProcess.className = "pb-2 border-b-[3px] border-teal text-navy font-bold text-sm transition-colors";
+                btnScenarios.className = "pb-2 border-b-[3px] border-transparent text-greyBlue hover:text-navy font-semibold text-sm transition-colors";
+            } else {
+                processTab.classList.add('hidden');
+                scenariosTab.classList.remove('hidden');
+                
+                btnScenarios.className = "pb-2 border-b-[3px] border-teal text-navy font-bold text-sm transition-colors";
+                btnProcess.className = "pb-2 border-b-[3px] border-transparent text-greyBlue hover:text-navy font-semibold text-sm transition-colors";
+            }
+        }
+
+        // Scenario Selection Logic
+        function selectScenarioOption(option) {
+            const btnA = document.getElementById('btn-option-A');
+            const btnB = document.getElementById('btn-option-B');
+            const discussionArea = document.getElementById('discussion-area');
+            const selectedChoiceText = document.getElementById('selected-choice');
+            const questionsA = document.getElementById('questions-A');
+            const questionsB = document.getElementById('questions-B');
+
+            // Reset borders
+            btnA.classList.remove('border-teal', 'bg-lightCyan/10');
+            btnB.classList.remove('border-teal', 'bg-lightCyan/10');
+            btnA.classList.add('border-lightCyan');
+            btnB.classList.add('border-lightCyan');
+
+            // Highlight selected
+            if (option === 'A') {
+                btnA.classList.remove('border-lightCyan');
+                btnA.classList.add('border-teal', 'bg-lightCyan/10');
+                selectedChoiceText.innerText = "Option A (The Quick Transfer)";
+                questionsA.classList.remove('hidden');
+                questionsB.classList.add('hidden');
+            } else {
+                btnB.classList.remove('border-lightCyan');
+                btnB.classList.add('border-teal', 'bg-lightCyan/10');
+                selectedChoiceText.innerText = "Option B (The Fresh Remake)";
+                questionsB.classList.remove('hidden');
+                questionsA.classList.add('hidden');
+            }
+
+            // Show discussion area
+            discussionArea.classList.remove('hidden');
+            discussionArea.classList.add('animate-[fadeIn_0.5s_ease-in-out]');
+            
+            // Re-initialize any new icons that might have been revealed
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
